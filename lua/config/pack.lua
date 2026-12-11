@@ -30,6 +30,7 @@ vim.pack.add({
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/vimpostor/vim-tpipeline",
 	"https://github.com/mbbill/undotree",
+	"https://github.com/brianhuster/live-preview.nvim",
 })
 
 require("config.plugins")
