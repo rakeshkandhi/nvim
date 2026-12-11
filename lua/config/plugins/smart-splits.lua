@@ -2,7 +2,9 @@ local ss = require("smart-splits")
 
 ss.setup({
 	mux = {
-		backend = "smart-splits-backend-rex",
+		-- Inside tmux (even tmux running in a Rex pane) move between tmux panes;
+		-- otherwise use Rex. tmux's vim-tmux-navigator bindings pair with this.
+		backend = vim.env.TMUX and "tmux" or "smart-splits-backend-rex",
 		-- Plain Alacritty has no REX_SESSION, so the Rex backend stays inactive.
 		-- Inside Rex, detect() still turns it on. Don't warn about the other case.
 		warn_if_unusable = false,
